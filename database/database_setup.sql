@@ -35,7 +35,7 @@ CREATE DATABASE IF NOT EXISTS momo_sms_db
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
-USE momo_sms_db;
+ USE momo_sms_db;
 
 -- Development reset: this removes existing data in these tables.
 -- Comment out this section if you need to preserve existing data.

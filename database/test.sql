@@ -27,6 +27,7 @@
 --
 -- EXPECTED RESULT:
 -- A new SMS record should be inserted successfully.
+
 -- ============================================================
 
 INSERT INTO sms_messages
@@ -35,7 +36,7 @@ VALUES
 ('M-Money', '+250788110381',
  'TEST SMS - CRUD CREATE', NOW(), NOW(), 0);
 
-
+[view database-test_screenshots](database-tests_screenshots\01_CREATE.png)
 -- ============================================================
 -- TEST 2: READ OPERATION
 -- PURPOSE:
