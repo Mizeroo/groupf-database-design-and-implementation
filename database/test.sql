@@ -36,7 +36,7 @@ VALUES
 ('M-Money', '+250788110381',
  'TEST SMS - CRUD CREATE', NOW(), NOW(), 0);
 
-![view database-test_screenshots](database-tests_screenshots\01_CREATE.png)
+-- Refer to screenshot 01_CREATE
 -- ============================================================
 -- TEST 2: READ OPERATION
 -- PURPOSE:
@@ -50,6 +50,7 @@ SELECT *
 FROM sms_messages
 WHERE body = 'TEST SMS - CRUD CREATE';
 
+-- Refer to screenshot 02_READ
 
 -- ============================================================
 -- TEST 3: UPDATE OPERATION
@@ -65,7 +66,7 @@ UPDATE sms_messages
 SET read_status = 1
 WHERE body = 'TEST SMS - CRUD CREATE';
 
-
+-- Refer to screenshot 03_UPDATE
 -- ============================================================
 -- TEST 4: DELETE OPERATION
 -- PURPOSE:
@@ -78,7 +79,7 @@ WHERE body = 'TEST SMS - CRUD CREATE';
 DELETE FROM sms_messages
 WHERE body = 'TEST SMS - CRUD CREATE';
 
-
+-- Refer to screenshot 04_DELETE
 -- ============================================================
 -- TEST 5: CHECK CONSTRAINT - NEGATIVE TRANSACTION AMOUNT
 -- PURPOSE:
@@ -95,7 +96,7 @@ INSERT INTO transactions
 VALUES
 (6, 1, -500, NOW(), 'COMPLETED');
 
-
+-- Refer to screenshot 05_CHECK_CONSTRAINT
 -- ============================================================
 -- TEST 6: CHECK CONSTRAINT - INVALID PARTICIPANT ROLE
 -- PURPOSE:
@@ -112,7 +113,7 @@ INSERT INTO transaction_participants
 VALUES
 (1, 1, 'OWNER');
 
-
+-- Refer to screenshot 06_CHECK_CONSTRAINT
 -- ============================================================
 -- TEST 7: UNIQUE CONSTRAINT - DUPLICATE CATEGORY
 -- PURPOSE:
@@ -129,7 +130,7 @@ INSERT INTO transaction_categories
 VALUES
 ('Money Transfer', 'OUT');
 
-
+-- Refer to screenshot 07_UNIQUE_CONSTRAINT
 -- ============================================================
 -- TEST 8: FOREIGN KEY CONSTRAINT - INVALID SMS REFERENCE
 -- PURPOSE:
@@ -146,7 +147,7 @@ INSERT INTO system_logs
 VALUES
 (999999, 'INFO', 'INVALID_REFERENCE');
 
-
+-- Refer to screenshot 08_FOREIGN_KEY_CONSTRAINT
 -- ============================================================
 -- END OF DATABASE TESTING
 -- ============================================================
