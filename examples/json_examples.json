@@ -1,0 +1,335 @@
+
+{
+  "transaction_categories": [
+    {
+      "category_id": 1,
+      "category_name": "Money Transfer",
+      "direction": "OUT",
+      "sms_code": "*165*S",
+      "description": "Money transferred to another MoMo user"
+    },
+    {
+      "category_id": 2,
+      "category_name": "Payment",
+      "direction": "OUT",
+      "sms_code": "TxId",
+      "description": "Payment made to a person or service"
+    },
+    {
+      "category_id": 3,
+      "category_name": "Cash Deposit",
+      "direction": "IN",
+      "sms_code": "*113*R",
+      "description": "Cash or bank deposit added to the MoMo account"
+    },
+    {
+      "category_id": 4,
+      "category_name": "Incoming Transfer",
+      "direction": "IN",
+      "sms_code": null,
+      "description": "Money received from another MoMo user"
+    },
+    {
+      "category_id": 5,
+      "category_name": "Withdrawal",
+      "direction": "OUT",
+      "sms_code": null,
+      "description": "Money withdrawn from the MoMo account"
+    }
+  ],
+  "users": [
+    {
+      "user_id": 1,
+      "full_name": "Jane Smith",
+      "phone_number": "250790111111",
+      "account_code": "36521838",
+      "user_type": "CUSTOMER",
+      "created_at": "2024-05-10 09:00:00"
+    },
+    {
+      "user_id": 2,
+      "full_name": "Samuel Carter",
+      "phone_number": "250791222222",
+      "account_code": "36521839",
+      "user_type": "CUSTOMER",
+      "created_at": "2024-05-10 09:05:00"
+    },
+    {
+      "user_id": 3,
+      "full_name": "Alex Doe",
+      "phone_number": "250792333333",
+      "account_code": "36521840",
+      "user_type": "CUSTOMER",
+      "created_at": "2024-05-10 09:10:00"
+    },
+    {
+      "user_id": 4,
+      "full_name": "Robert Brown",
+      "phone_number": "250793444444",
+      "account_code": "36521841",
+      "user_type": "CUSTOMER",
+      "created_at": "2024-05-10 09:15:00"
+    },
+    {
+      "user_id": 5,
+      "full_name": "Agent Sophia",
+      "phone_number": "250790777777",
+      "account_code": "AGENT0005",
+      "user_type": "AGENT",
+      "created_at": "2024-05-10 09:20:00"
+    }
+  ],
+  "sms_messages": [
+    {
+      "sms_id": 1,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "*165*S*10000 RWF transferred to Samuel Carter (250791222222) from 36521838 at 2024-05-11 20:34:47. Fee was: 100 RWF. New balance: 28300 RWF.",
+      "date_received": "2024-05-11 20:34:55",
+      "date_sent": "2024-05-11 20:34:47",
+      "read_status": 1
+    },
+    {
+      "sms_id": 2,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "TxId: 73214484437. Your payment of 1000 RWF to Jane Smith has been completed at 2024-05-10 16:31:39. Your new balance: 1000 RWF. Fee was 0 RWF.",
+      "date_received": "2024-05-10 16:31:46",
+      "date_sent": "2024-05-10 16:31:38",
+      "read_status": 1
+    },
+    {
+      "sms_id": 3,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "*113*R*A bank deposit of 40000 RWF has been added to your mobile money account at 2024-05-11 18:43:49. Your NEW BALANCE: 40400 RWF.",
+      "date_received": "2024-05-11 18:45:36",
+      "date_sent": "2024-05-11 18:43:49",
+      "read_status": 1
+    },
+    {
+      "sms_id": 4,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "You have received 2000 RWF from Jane Smith on your mobile money account at 2024-05-10 16:30:51. Your new balance: 2000 RWF. Financial Transaction Id: 76662021700.",
+      "date_received": "2024-05-10 16:30:58",
+      "date_sent": "2024-05-10 16:30:51",
+      "read_status": 1
+    },
+    {
+      "sms_id": 5,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "You have via agent Agent Sophia withdrawn 20000 RWF from your mobile money account at 2024-05-26 02:10:27. New balance: 6400 RWF. Fee paid: 350 RWF.",
+      "date_received": "2024-05-26 02:10:34",
+      "date_sent": "2024-05-26 02:10:27",
+      "read_status": 1
+    },
+    {
+      "sms_id": 6,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "Dear Customer, your MTN MoMo application one-time password is 2476. Do not share your OTP.",
+      "date_received": "2024-05-26 13:17:31",
+      "date_sent": "2024-05-26 13:17:23",
+      "read_status": 1
+    }
+  ],
+  "transactions": [
+    {
+      "transaction_id": 1,
+      "sms_id": 1,
+      "category_id": 1,
+      "external_tx_id": "76662021701",
+      "amount": 10000.00,
+      "fee": 100.00,
+      "balance_after": 28300.00,
+      "currency": "RWF",
+      "transaction_date": "2024-05-11 20:34:47",
+      "status": "COMPLETED",
+      "message": "Transfer to Samuel Carter"
+    },
+    {
+      "transaction_id": 2,
+      "sms_id": 2,
+      "category_id": 2,
+      "external_tx_id": "73214484437",
+      "amount": 1000.00,
+      "fee": 0.00,
+      "balance_after": 1000.00,
+      "currency": "RWF",
+      "transaction_date": "2024-05-10 16:31:39",
+      "status": "COMPLETED",
+      "message": "Payment to Jane Smith"
+    },
+    {
+      "transaction_id": 3,
+      "sms_id": 3,
+      "category_id": 3,
+      "external_tx_id": "250795963036",
+      "amount": 40000.00,
+      "fee": 0.00,
+      "balance_after": 40400.00,
+      "currency": "RWF",
+      "transaction_date": "2024-05-11 18:43:49",
+      "status": "COMPLETED",
+      "message": "Bank cash deposit"
+    },
+    {
+      "transaction_id": 4,
+      "sms_id": 4,
+      "category_id": 4,
+      "external_tx_id": "76662021700",
+      "amount": 2000.00,
+      "fee": 0.00,
+      "balance_after": 2000.00,
+      "currency": "RWF",
+      "transaction_date": "2024-05-10 16:30:51",
+      "status": "COMPLETED",
+      "message": "Money received from Jane Smith"
+    },
+    {
+      "transaction_id": 5,
+      "sms_id": 5,
+      "category_id": 5,
+      "external_tx_id": "14098463509",
+      "amount": 20000.00,
+      "fee": 350.00,
+      "balance_after": 6400.00,
+      "currency": "RWF",
+      "transaction_date": "2024-05-26 02:10:27",
+      "status": "COMPLETED",
+      "message": "Cash withdrawal through agent"
+    }
+  ],
+  "transaction_participants": [
+    {"participant_id": 1, "transaction_id": 1, "user_id": 1, "role": "SENDER"},
+    {"participant_id": 2, "transaction_id": 1, "user_id": 2, "role": "RECEIVER"},
+    {"participant_id": 3, "transaction_id": 2, "user_id": 1, "role": "SENDER"},
+    {"participant_id": 4, "transaction_id": 2, "user_id": 3, "role": "RECEIVER"},
+    {"participant_id": 5, "transaction_id": 3, "user_id": 1, "role": "RECEIVER"},
+    {"participant_id": 6, "transaction_id": 4, "user_id": 2, "role": "SENDER"},
+    {"participant_id": 7, "transaction_id": 4, "user_id": 1, "role": "RECEIVER"},
+    {"participant_id": 8, "transaction_id": 5, "user_id": 1, "role": "SENDER"},
+    {"participant_id": 9, "transaction_id": 5, "user_id": 5, "role": "AGENT"}
+  ],
+  "system_logs": [
+    {
+      "log_id": 1,
+      "sms_id": 1,
+      "log_level": "INFO",
+      "event_type": "SMS_RECEIVED",
+      "log_message": "Transfer SMS received from M-Money.",
+      "created_at": "2024-05-11 20:34:56"
+    },
+    {
+      "log_id": 2,
+      "sms_id": 2,
+      "log_level": "INFO",
+      "event_type": "TRANSACTION_PARSED",
+      "log_message": "Payment details extracted successfully.",
+      "created_at": "2024-05-10 16:31:47"
+    },
+    {
+      "log_id": 3,
+      "sms_id": 3,
+      "log_level": "INFO",
+      "event_type": "TRANSACTION_PARSED",
+      "log_message": "Cash deposit amount and balance extracted.",
+      "created_at": "2024-05-11 18:45:37"
+    },
+    {
+      "log_id": 4,
+      "sms_id": 4,
+      "log_level": "WARNING",
+      "event_type": "PARTICIPANT_REVIEW",
+      "log_message": "Participant details should be checked against the source message.",
+      "created_at": "2024-05-10 16:31:00"
+    },
+    {
+      "log_id": 5,
+      "sms_id": 5,
+      "log_level": "INFO",
+      "event_type": "TRANSACTION_PARSED",
+      "log_message": "Withdrawal and agent details extracted successfully.",
+      "created_at": "2024-05-26 02:10:35"
+    },
+    {
+      "log_id": 6,
+      "sms_id": 6,
+      "log_level": "INFO",
+      "event_type": "SMS_RECEIVED",
+      "log_message": "OTP message stored as SMS; no transaction record created.",
+      "created_at": "2024-05-26 13:17:32"
+    }
+  ],
+  "complete_transaction_example": {
+    "transaction_id": 1,
+    "sms_id": 1,
+    "category_id": 1,
+    "external_tx_id": "76662021701",
+    "amount": 10000.00,
+    "fee": 100.00,
+    "balance_after": 28300.00,
+    "currency": "RWF",
+    "transaction_date": "2024-05-11 20:34:47",
+    "status": "COMPLETED",
+    "message": "Transfer to Samuel Carter",
+    "category": {
+      "category_id": 1,
+      "category_name": "Money Transfer",
+      "direction": "OUT",
+      "sms_code": "*165*S",
+      "description": "Money transferred to another MoMo user"
+    },
+    "participants": [
+      {
+        "participant_id": 1,
+        "transaction_id": 1,
+        "user_id": 1,
+        "role": "SENDER",
+        "user": {
+          "user_id": 1,
+          "full_name": "Jane Smith",
+          "phone_number": "250790111111",
+          "account_code": "36521838",
+          "user_type": "CUSTOMER",
+          "created_at": "2024-05-10 09:00:00"
+        }
+      },
+      {
+        "participant_id": 2,
+        "transaction_id": 1,
+        "user_id": 2,
+        "role": "RECEIVER",
+        "user": {
+          "user_id": 2,
+          "full_name": "Samuel Carter",
+          "phone_number": "250791222222",
+          "account_code": "36521839",
+          "user_type": "CUSTOMER",
+          "created_at": "2024-05-10 09:05:00"
+        }
+      }
+    ],
+    "source_sms": {
+      "sms_id": 1,
+      "address": "M-Money",
+      "service_center": "+250788110381",
+      "body": "*165*S*10000 RWF transferred to Samuel Carter (250791222222) from 36521838 at 2024-05-11 20:34:47. Fee was: 100 RWF. New balance: 28300 RWF.",
+      "date_received": "2024-05-11 20:34:55",
+      "date_sent": "2024-05-11 20:34:47",
+      "read_status": 1
+    },
+    "processing_logs": [
+      {
+        "log_id": 1,
+        "sms_id": 1,
+        "log_level": "INFO",
+        "event_type": "SMS_RECEIVED",
+        "log_message": "Transfer SMS received from M-Money.",
+        "created_at": "2024-05-11 20:34:56"
+      }
+    ]
+  }
+}

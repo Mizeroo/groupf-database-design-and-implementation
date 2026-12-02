@@ -1,0 +1,160 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoMo SMS Database Schemas",
+  "description": "JSON schemas based on the original six-table MoMo MySQL database.",
+  "$defs": {
+    "transaction_categories": {
+      "type": "object",
+      "required": ["category_id", "category_name"],
+      "properties": {
+        "category_id": {"type": "integer"},
+        "category_name": {"type": "string", "maxLength": 50},
+        "direction": {"type": ["string", "null"], "enum": ["IN", "OUT", null]},
+        "sms_code": {"type": ["string", "null"], "maxLength": 10},
+        "description": {"type": ["string", "null"], "maxLength": 255}
+      },
+      "additionalProperties": false
+    },
+    "users": {
+      "type": "object",
+      "required": ["user_id", "full_name"],
+      "properties": {
+        "user_id": {"type": "integer"},
+        "full_name": {"type": "string", "maxLength": 100},
+        "phone_number": {"type": ["string", "null"], "maxLength": 20},
+        "account_code": {"type": ["string", "null"], "maxLength": 20},
+        "user_type": {"type": ["string", "null"], "maxLength": 20},
+        "created_at": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "sms_messages": {
+      "type": "object",
+      "required": ["sms_id", "body"],
+      "properties": {
+        "sms_id": {"type": "integer"},
+        "address": {"type": ["string", "null"], "maxLength": 20},
+        "service_center": {"type": ["string", "null"], "maxLength": 20},
+        "body": {"type": "string"},
+        "date_received": {"type": ["string", "null"]},
+        "date_sent": {"type": ["string", "null"]},
+        "read_status": {"type": ["integer", "null"], "enum": [0, 1, null]}
+      },
+      "additionalProperties": false
+    },
+    "transactions": {
+      "type": "object",
+      "required": ["transaction_id", "amount", "transaction_date"],
+      "properties": {
+        "transaction_id": {"type": "integer"},
+        "sms_id": {"type": ["integer", "null"]},
+        "category_id": {"type": ["integer", "null"]},
+        "external_tx_id": {"type": ["string", "null"], "maxLength": 20},
+        "amount": {"type": "number", "minimum": 0},
+        "fee": {"type": ["number", "null"], "minimum": 0},
+        "balance_after": {"type": ["number", "null"], "minimum": 0},
+        "currency": {"type": ["string", "null"], "maxLength": 3},
+        "transaction_date": {"type": "string"},
+        "status": {
+          "type": ["string", "null"],
+          "enum": ["PENDING", "COMPLETED", "FAILED", "REVERSED", null]
+        },
+        "message": {"type": ["string", "null"], "maxLength": 255}
+      },
+      "additionalProperties": false
+    },
+    "transaction_participants": {
+      "type": "object",
+      "required": ["participant_id"],
+      "properties": {
+        "participant_id": {"type": "integer"},
+        "transaction_id": {"type": ["integer", "null"]},
+        "user_id": {"type": ["integer", "null"]},
+        "role": {
+          "type": ["string", "null"],
+          "enum": ["SENDER", "RECEIVER", "AGENT", "OTHER", null]
+        }
+      },
+      "additionalProperties": false
+    },
+    "system_logs": {
+      "type": "object",
+      "required": ["log_id"],
+      "properties": {
+        "log_id": {"type": "integer"},
+        "sms_id": {"type": ["integer", "null"]},
+        "log_level": {
+          "type": ["string", "null"],
+          "enum": ["INFO", "WARNING", "ERROR", "DEBUG", null]
+        },
+        "event_type": {"type": ["string", "null"], "maxLength": 50},
+        "log_message": {"type": ["string", "null"]},
+        "created_at": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "complete_transaction": {
+      "type": "object",
+      "required": [
+        "transaction_id",
+        "amount",
+        "transaction_date",
+        "category",
+        "participants",
+        "source_sms",
+        "processing_logs"
+      ],
+      "properties": {
+        "transaction_id": {"type": "integer"},
+        "sms_id": {"type": ["integer", "null"]},
+        "category_id": {"type": ["integer", "null"]},
+        "external_tx_id": {"type": ["string", "null"]},
+        "amount": {"type": "number"},
+        "fee": {"type": ["number", "null"]},
+        "balance_after": {"type": ["number", "null"]},
+        "currency": {"type": ["string", "null"]},
+        "transaction_date": {"type": "string"},
+        "status": {"type": ["string", "null"]},
+        "message": {"type": ["string", "null"]},
+        "category": {
+          "anyOf": [
+            {"$ref": "#/$defs/transaction_categories"},
+            {"type": "null"}
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["participant_id", "role", "user"],
+            "properties": {
+              "participant_id": {"type": "integer"},
+              "transaction_id": {"type": ["integer", "null"]},
+              "user_id": {"type": ["integer", "null"]},
+              "role": {"type": ["string", "null"]},
+              "user": {
+                "anyOf": [
+                  {"$ref": "#/$defs/users"},
+                  {"type": "null"}
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "source_sms": {
+          "anyOf": [
+            {"$ref": "#/$defs/sms_messages"},
+            {"type": "null"}
+          ]
+        },
+        "processing_logs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/system_logs"}
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
